@@ -31,7 +31,7 @@ class ProfileTab extends StatelessWidget {
                   width: 70,
                   height: 70,
                   decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle, border: Border.all(color: Colors.white54, width: 3)),
-                  child: Padding(padding: const EdgeInsets.all(6), child: Image.asset(Img.riderThumb)),
+                  child: Center(child: Text(Store.i.name.trim().split(' ').where((w) => w.isNotEmpty).take(2).map((w) => w[0].toUpperCase()).join(), style: Z.h(24, color: Z.greenDeep, w: FontWeight.w800))),
                 ),
                 const SizedBox(width: 14),
                 Expanded(

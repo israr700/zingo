@@ -139,7 +139,8 @@ class DishCard extends StatelessWidget {
           Text(r.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: Z.t(11.5)),
           const SizedBox(height: 8),
           Row(children: [
-            Expanded(child: Text(Z.money(d.price), style: Z.h(16, color: Z.greenDeep))),
+            Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(Z.money(d.price), maxLines: 1, style: Z.h(16, color: Z.greenDeep)))),
+            const SizedBox(width: 4),
             AddBtn(d),
           ]),
         ]),

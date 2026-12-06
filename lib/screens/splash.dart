@@ -66,34 +66,35 @@ class _SplashScreenState extends State<SplashScreen> {
         Positioned(
           left: 0,
           right: 0,
-          bottom: 70,
-          child: AnimatedOpacity(
-            duration: const Duration(milliseconds: 700),
-            opacity: brand ? 1.0 : 0.0,
-            child: AnimatedSlide(
-              duration: const Duration(milliseconds: 700),
-              curve: Curves.easeOutCubic,
-              offset: brand ? Offset.zero : const Offset(0, .4),
-              child: Column(children: [
-                ShaderMask(
-                  shaderCallback: (r) => Z.grad.createShader(r),
-                  child: Text('Zingo', style: Z.h(54, color: Colors.white, w: FontWeight.w900)),
-                ),
-                const SizedBox(height: 6),
-                Text('Food you love, delivered in a zing', style: Z.t(15, color: Z.ink2, w: FontWeight.w600)),
-              ]),
-            ),
-          ),
-        ),
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 26,
+          bottom: 0,
           child: SafeArea(
             top: false,
-            child: Text.rich(
-              TextSpan(text: 'Developed by ', style: Z.t(12.5, color: Z.sub), children: [TextSpan(text: 'Israr', style: Z.h(12.5, w: FontWeight.w800))]),
-              textAlign: TextAlign.center,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 22),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                AnimatedOpacity(
+                  duration: const Duration(milliseconds: 700),
+                  opacity: brand ? 1.0 : 0.0,
+                  child: AnimatedSlide(
+                    duration: const Duration(milliseconds: 700),
+                    curve: Curves.easeOutCubic,
+                    offset: brand ? Offset.zero : const Offset(0, .4),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      ShaderMask(
+                        shaderCallback: (r) => Z.grad.createShader(r),
+                        child: Text('Zingo', style: Z.h(54, color: Colors.white, w: FontWeight.w800)),
+                      ),
+                      const SizedBox(height: 4),
+                      Text('Food you love, delivered in a zing', style: Z.t(15, color: Z.ink2, w: FontWeight.w500)),
+                    ]),
+                  ),
+                ),
+                const SizedBox(height: 34),
+                Text.rich(
+                  TextSpan(text: 'Developed by ', style: Z.t(12.5, color: Z.sub), children: [TextSpan(text: 'Israr', style: Z.h(12.5, w: FontWeight.w700))]),
+                  textAlign: TextAlign.center,
+                ),
+              ]),
             ),
           ),
         ),

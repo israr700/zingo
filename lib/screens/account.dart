@@ -51,7 +51,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               width: 110,
               height: 110,
               decoration: BoxDecoration(shape: BoxShape.circle, gradient: Z.gradMint, border: Border.all(color: Colors.white, width: 4), boxShadow: Z.shadow(.08, 20, 8)),
-              child: Padding(padding: const EdgeInsets.all(10), child: Image.asset(Img.riderThumb)),
+              child: Center(child: Text(Store.i.name.trim().split(' ').where((w) => w.isNotEmpty).take(2).map((w) => w[0].toUpperCase()).join(), style: Z.h(38, color: Z.greenDeep, w: FontWeight.w800))),
             ),
             Positioned(right: 2, bottom: 2, child: CircleBtn(icon: Icons.photo_camera_rounded, size: 36, bg: Z.green, fg: Colors.white, onTap: () => toast(context, 'Choose from gallery or camera'))),
           ]),
@@ -680,8 +680,24 @@ class _Ticket extends CustomClipper<Path> {
 }
 
 // ───────────────────────── refer ─────────────────────────
-class ReferScreen extends StatelessWidget {
+class ReferScreen extends StatefulWidget {
   const ReferScreen({super.key});
+  @override
+  State<ReferScreen> createState() => _ReferScreenState();
+}
+
+class _ReferScreenState extends State<ReferScreen> {
+  bool copied = false;
+
+  void copy() {
+    Clipboard.setData(const ClipboardData(text: 'ALI-ZING10'));
+    HapticFeedback.lightImpact();
+    setState(() => copied = true);
+    Future.delayed(const Duration(milliseconds: 2200), () {
+      if (mounted) setState(() => copied = false);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Page2(
@@ -689,24 +705,46 @@ class ReferScreen extends StatelessWidget {
       children: [
         Reveal(scale: .6, child: Center(child: Floaty(child: Image.asset(Img.rwGift, height: 170)))),
         const SizedBox(height: 10),
-        Center(child: Text('Give \$10, get \$10', style: Z.h(28, w: FontWeight.w900))),
+        Center(child: Text('Give \$10, get \$10', style: Z.h(28, w: FontWeight.w800))),
         const SizedBox(height: 6),
         Center(child: Text('Your friend gets \$10 off their first order.\nYou get \$10 when they order.', textAlign: TextAlign.center, style: Z.t(14.5))),
         const SizedBox(height: 22),
-        Box(
+        Container(
+          padding: const EdgeInsets.fromLTRB(18, 14, 10, 14),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: Z.green.withValues(alpha: .35), width: 1.5),
+          ),
           child: Row(children: [
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Your invite code', style: Z.t(12)), Text('ALI-ZING10', style: Z.h(22, w: FontWeight.w900))])),
-            Btn(
-              label: 'Copy',
-              small: true,
-              icon: Icons.copy_rounded,
-              onTap: () {
-                Clipboard.setData(const ClipboardData(text: 'ALI-ZING10'));
-                toast(context, 'Invite code copied');
-              },
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('YOUR INVITE CODE', style: Z.t(11, w: FontWeight.w600).copyWith(letterSpacing: 1.1)),
+                const SizedBox(height: 4),
+                Text('ALI-ZING10', style: Z.h(24, w: FontWeight.w800).copyWith(letterSpacing: 1.5)),
+              ]),
+            ),
+            Tap(
+              onTap: copy,
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                height: 44,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                decoration: BoxDecoration(color: copied ? Z.green : Z.ink, borderRadius: BorderRadius.circular(14)),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    child: Icon(copied ? Icons.check_rounded : Icons.copy_rounded, key: ValueKey(copied), size: 18, color: Colors.white),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(copied ? 'Copied' : 'Copy', style: Z.h(14, color: Colors.white, w: FontWeight.w600)),
+                ]),
+              ),
             ),
           ]),
         ),
+        const SizedBox(height: 8),
+        Center(child: Text('or share your link: zingo.app/i/ali-zing10', style: Z.t(12.5))),
         const SizedBox(height: 14),
         Row(children: [
           for (final s in [['WhatsApp', Icons.chat_rounded, const Color(0xFF25D366)], ['Messages', Icons.sms_rounded, Z.blue], ['Email', Icons.mail_rounded, Z.orange], ['More', Icons.more_horiz_rounded, Z.ink]])
@@ -717,7 +755,7 @@ class ReferScreen extends StatelessWidget {
               ),
             ),
         ]),
-        const SectionHead('How it works'),
+        Padding(padding: const EdgeInsets.only(top: 24, bottom: 12), child: Text('How it works', style: Z.h(18))),
         for (final st in const [['1', 'Share your code with friends'], ['2', 'They sign up and place their first order'], ['3', 'You both get \$10 in your wallet']])
           Padding(
             padding: const EdgeInsets.only(bottom: 10),

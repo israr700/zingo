@@ -149,11 +149,11 @@ class _HomeTabState extends State<HomeTab> {
                         borderRadius: BorderRadius.circular(28),
                         child: Stack(children: [
                           Positioned(right: -30, top: -30, child: Container(width: 170, height: 170, decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: .12)))),
-                          Positioned(right: -18, bottom: -16, child: Floaty(amp: 6, rotate: .1, child: Image.asset(p[3], width: 190))),
+                          Positioned(right: -22, bottom: -18, child: Floaty(amp: 6, rotate: .1, child: Image.asset(p[3], width: 172))),
                           Padding(
                             padding: const EdgeInsets.all(20),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Text(p[0], style: Z.h(30, color: dark ? Z.yellow : (i == 2 ? Z.ink : Colors.white), w: FontWeight.w900)),
+                              SizedBox(width: 175, child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(p[0], maxLines: 1, style: Z.h(30, color: dark ? Z.yellow : (i == 2 ? Z.ink : Colors.white), w: FontWeight.w800)))),
                               Text(p[1], style: Z.t(14, color: dark || i == 0 ? Colors.white.withValues(alpha: .85) : Z.ink2, w: FontWeight.w600)),
                               const Spacer(),
                               Tap(
