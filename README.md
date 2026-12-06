@@ -14,6 +14,12 @@ preview + flip), favourites, wallet + points, vouchers, refer & earn, Zingo Pro,
 notifications, settings, language, privacy, help center, support chat, report a
 problem, about.
 
+## UPDATE to v1.1 (Termux) — new fonts, real map, fixed scooter, smooth transitions
+    cd ~ && rm -rf ~/.zc && mkdir -p ~/.zc && unzip -o "$(ls -t ~/storage/downloads/Zingo_Customer*.zip | head -1)" -d ~/.zc && mkdir -p ~/zingo && cd ~/zingo && rm -rf lib assets tools .github pubspec.yaml && cp -r ~/.zc/zingo_customer/. . && git config --global http.postBuffer 524288000 && ( [ -d .git ] || ( git init -b main && gh repo create zingo --public --source=. ) ) ; git add -A && git commit -m "v1.1 international redesign" && git push -u origin main
+
+Then build + download:
+    cd ~/zingo && sleep 8; R=$(gh run list -L 1 --json databaseId -q '.[0].databaseId') && gh run watch $R --exit-status && rm -rf ~/storage/downloads/zingo_apk && gh run download $R -n app-apk -D ~/storage/downloads/zingo_apk
+
 ## First time (Termux)
     cd ~ && rm -rf ~/zingo ~/.zg && mkdir -p ~/.zg
     Z=$(ls -t ~/storage/downloads/Zingo_Customer*.zip | head -1) && unzip -o "$Z" -d ~/.zg

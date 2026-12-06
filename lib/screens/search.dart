@@ -138,7 +138,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     const SizedBox(height: 18),
                     Text('Browse cuisines', style: Z.h(17)),
                     const SizedBox(height: 12),
-                    GridView.count(
+                    GridView.count(padding: EdgeInsets.zero, 
                       crossAxisCount: 4,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),

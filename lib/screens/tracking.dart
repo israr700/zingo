@@ -224,8 +224,8 @@ class _TrackingScreenState extends State<TrackingScreen> {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text('Daniel Rivera', style: Z.h(16)),
-                      Row(children: [const Icon(Icons.star_rounded, color: Z.yellowDeep, size: 15), Text(' 4.9 · 2,140 trips', style: Z.t(12))]),
-                      Text('Electric scooter · ZG 482', style: Z.t(12)),
+                      Row(children: [const Icon(Icons.star_rounded, color: Z.yellowDeep, size: 15), Flexible(child: Text(' 4.9 · 2,140 trips', maxLines: 1, overflow: TextOverflow.ellipsis, style: Z.t(12)))]),
+                      Text('Scooter · ZG 482', maxLines: 1, overflow: TextOverflow.ellipsis, style: Z.t(12)),
                     ]),
                   ),
                   CircleBtn(icon: Icons.chat_bubble_rounded, bg: Z.greenSoft, fg: Z.greenDeep, onTap: () => go(context, const ChatScreen())),
@@ -583,9 +583,9 @@ class _RateScreenState extends State<RateScreen> {
         Box(
           child: Column(children: [
             Row(children: [
-              Avatar('Daniel R', size: 56, image: Img.riderThumb),
+              Avatar('Daniel R', size: 48, image: Img.riderThumb),
               const SizedBox(width: 12),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('How was Daniel?', style: Z.h(16)), Text('Your rider', style: Z.t(12.5))])),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Rate Daniel', maxLines: 1, overflow: TextOverflow.ellipsis, style: Z.h(16)), Text('Your rider', style: Z.t(12.5))])),
               for (final v in const [1, 2])
                 Padding(
                   padding: const EdgeInsets.only(left: 8),
@@ -593,8 +593,8 @@ class _RateScreenState extends State<RateScreen> {
                     onTap: () => setState(() => rider = v),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 250),
-                      width: 48,
-                      height: 48,
+                      width: 44,
+                      height: 44,
                       decoration: BoxDecoration(color: rider == v ? (v == 2 ? Z.green : Z.red) : Z.bg, shape: BoxShape.circle),
                       child: Icon(v == 2 ? Icons.thumb_up_rounded : Icons.thumb_down_rounded, color: rider == v ? Colors.white : Z.sub),
                     ),

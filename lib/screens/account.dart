@@ -434,7 +434,7 @@ class _FavouritesScreenState extends State<FavouritesScreen> {
             if (tab == 1 && ds.isEmpty) const EmptyState(image: Img.stEmpty, title: 'No favourite dishes', sub: 'Tap the heart on any dish to save it here.'),
             if (tab == 0) for (final r in rs) RestRow(r),
             if (tab == 1)
-              GridView.count(
+              GridView.count(padding: EdgeInsets.zero, 
                 crossAxisCount: 2,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -568,7 +568,7 @@ class WalletScreen extends StatelessWidget {
         const SizedBox(height: 4),
         Text('Pay with VISA •••• 4242', style: Z.t(13)),
         const SizedBox(height: 16),
-        GridView.count(
+        GridView.count(padding: EdgeInsets.zero, 
           crossAxisCount: 3,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -1018,7 +1018,7 @@ class HelpScreen extends StatelessWidget {
         const SizedBox(height: 14),
         const ZField(hint: 'Search help articles', icon: Icons.search_rounded),
         const SizedBox(height: 16),
-        GridView.count(
+        GridView.count(padding: EdgeInsets.zero, 
           crossAxisCount: 3,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
